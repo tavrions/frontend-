@@ -1,6 +1,6 @@
 # QA report
 
-Generated 2026-11-30T06:51:46.612Z by tools/qa.mjs against the built dist folder.
+Generated 2026-11-30T08:51:43.581Z by tools/qa.mjs against the built dist folder.
 
 **56 of 56 checks passed.**
 
@@ -33,9 +33,9 @@ Generated 2026-11-30T06:51:46.612Z by tools/qa.mjs against the built dist folder
 | PASS | Testimonials section hidden while the list is empty |  |
 | PASS | Home page has the contact form and the footer newsletter |  |
 | PASS | Every form field has a label |  |
-| PASS | reCAPTCHA does not load before the visitor uses the form |  |
+| PASS | reCAPTCHA box shows without clicking when the form is on screen |  |
 | PASS | Contact form: empty submit shows field and security check errors, focuses Name, sends nothing | errors 5, focus contact-name |
-| PASS | reCAPTCHA v2 loads on first interaction with the site key (explicit render) |  |
+| PASS | reCAPTCHA v2 loads with the site key (explicit render) |  |
 | PASS | Contact form is not sent until the reCAPTCHA box is ticked |  |
 | PASS | Contact form posts JSON to the Formspree contact endpoint with the reCAPTCHA token | name, email, company, topic, message, subject, page, _gotcha, g-recaptcha-response |
 | PASS | Formspree errors are shown (general alert and field message) |  |

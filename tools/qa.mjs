@@ -336,7 +336,8 @@ check('Runtime contrast of all visible text meets WCAG AA', contrastProblems.len
     els.filter((el) => !el.closest('.hp') && !(el.id && document.querySelector(`label[for="${el.id}"]`))).map((el) => el.id || el.name),
   );
   check('Every form field has a label', unlabeled.length === 0, unlabeled.join(', '));
-  check('reCAPTCHA does not load before the visitor uses the form', recaptchaRequests.length === 0);
+  await p.waitForSelector('main .stub-captcha', { timeout: 5000 }).catch(() => {});
+  check('reCAPTCHA box shows without clicking when the form is on screen', (await p.locator('main .stub-captcha').count()) === 1);
 
   // empty submit: field errors, captcha error, nothing sent
   await form.locator('button[type=submit]').click();
@@ -349,7 +350,7 @@ check('Runtime contrast of all visible text meets WCAG AA', contrastProblems.len
     `errors ${errs}, focus ${focused}`,
   );
   check(
-    'reCAPTCHA v2 loads on first interaction with the site key (explicit render)',
+    'reCAPTCHA v2 loads with the site key (explicit render)',
     recaptchaRequests.some((u) => u.includes('render=explicit')) &&
       (await p.evaluate(() => window.__captchaOpts?.sitekey)) === siteConfig.forms.recaptchaSiteKey,
   );

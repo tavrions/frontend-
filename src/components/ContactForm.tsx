@@ -77,6 +77,30 @@ export function ContactForm({
       .catch(() => setCaptcha('error'));
   };
 
+  // Show the checkbox as soon as the form comes near the screen, so visitors see it
+  // without having to click into the form first. Loading it only then keeps the
+  // Google script off the first page load for faster pages.
+  useEffect(() => {
+    const el = formRef.current;
+    if (!siteKey || !el) return;
+    if (!('IntersectionObserver' in window)) {
+      startCaptcha();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          startCaptcha();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status === 'sent']);
+
   const resetCaptcha = () => {
     setToken('');
     if (widget.current) widget.current.api.reset(widget.current.id);
@@ -259,7 +283,7 @@ export function ContactForm({
                 ? 'The security check could not load. Please check your connection or email us instead.'
                 : captcha === 'loading'
                   ? 'Loading the security check...'
-                  : 'A quick security check appears here when you start filling in the form.'}
+                  : 'Loading the security check...'}
             </p>
           )}
           {err('captcha')}
