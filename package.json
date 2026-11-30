@@ -1,0 +1,38 @@
+{
+  "name": "tavrions-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "fonts": "node tools/copy-fonts.mjs",
+    "assets": "node tools/gen-assets.mjs",
+    "contrast": "node tools/check-contrast.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run contrast && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node tools/postbuild.mjs && node tools/prerender.mjs",
+    "serve": "node tools/serve-dist.mjs",
+    "qa": "node tools/qa.mjs",
+    "lighthouse": "node tools/lighthouse.mjs",
+    "fonts:subset": "node tools/subset-fonts.mjs",
+    "check": "npm run qa && npm run lighthouse"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/ibm-plex-sans": "^5.2.6",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "lighthouse": "^12.6.1",
+    "playwright": "^1.53.0",
+    "sharp": "^0.34.2",
+    "subset-font": "^2.4.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

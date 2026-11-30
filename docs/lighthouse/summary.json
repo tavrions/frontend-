@@ -1,0 +1,17 @@
+[
+  {
+    "page": "/",
+    "performance": 68,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "performanceRuns": [
+      65,
+      68,
+      87
+    ],
+    "lcp": "3.7 s",
+    "cls": "0",
+    "tbt": "680 ms"
+  }
+]

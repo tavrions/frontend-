@@ -1,0 +1,18 @@
+[
+  { "fg": "ink", "bg": "paper", "size": "normal", "where": "body text on default sections" },
+  { "fg": "ink", "bg": "cream", "size": "normal", "where": "body text on cream sections, header, footer" },
+  { "fg": "ink", "bg": "white", "size": "normal", "where": "text inside white cards, FAQ, tabs, demos" },
+  { "fg": "ink", "bg": "peach", "size": "normal", "where": "text on peach sections and cards" },
+  { "fg": "ink", "bg": "lime", "size": "normal", "where": "text on lime sections, cards and badges" },
+  { "fg": "ink", "bg": "lime-tint", "size": "normal", "where": "text in the Resolved column" },
+  { "fg": "ink", "bg": "peach-tint", "size": "normal", "where": "reserved tint" },
+  { "fg": "cream", "bg": "ink", "size": "normal", "where": "text on dark sections, ticker, CTA band" },
+  { "fg": "lime", "bg": "ink", "size": "normal", "where": "eyebrow accent text on dark sections" },
+  { "fg": "white", "bg": "red", "size": "normal", "where": "primary buttons and critical badges" },
+  { "fg": "red", "bg": "cream", "size": "large", "where": "h1 highlight and big numerals on cream" },
+  { "fg": "red", "bg": "paper", "size": "large", "where": "big section numerals on default sections" },
+  { "fg": "red", "bg": "white", "size": "large", "where": "big numerals inside white cards" },
+  { "fg": "ink", "bg": "white", "size": "normal", "where": "SVG text fills (chart labels, gauges, diagram) on white" },
+  { "fg": "ink", "bg": "cream", "size": "normal", "where": "SVG text in diagram boxes on cream" },
+  { "fg": "ink", "bg": "lime", "size": "normal", "where": "SVG text in diagram boxes on lime" }
+]

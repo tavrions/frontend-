@@ -1,0 +1,51 @@
+{
+  "hero-560": [
+    560,
+    611
+  ],
+  "hero-800": [
+    800,
+    873
+  ],
+  "hero-1100": [
+    1100,
+    1200
+  ],
+  "usecase-monitoring-640": [
+    640,
+    431
+  ],
+  "usecase-monitoring-960": [
+    960,
+    646
+  ],
+  "usecase-monitoring-1200": [
+    1200,
+    807
+  ],
+  "usecase-planning-640": [
+    640,
+    431
+  ],
+  "usecase-planning-960": [
+    960,
+    646
+  ],
+  "usecase-planning-1200": [
+    1200,
+    807
+  ],
+  "usecase-finops-640": [
+    640,
+    431
+  ],
+  "usecase-finops-960": [
+    960,
+    646
+  ],
+  "usecase-finops-1200": [
+    1200,
+    807
+  ],
+  "logoRatio": 5.2101
+}
