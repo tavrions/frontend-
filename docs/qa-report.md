@@ -1,6 +1,6 @@
 # QA report
 
-Generated 2026-11-30T08:51:43.581Z by tools/qa.mjs against the built dist folder.
+Generated 2026-11-30T09:11:54.701Z by tools/qa.mjs against the built dist folder.
 
 **56 of 56 checks passed.**
 

@@ -51,13 +51,14 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
           </div>
         ))}
         {external.length > 0 && (
-          <nav aria-label="Social and listings" className="footer-social">
-            <h2 className="footer-title">Elsewhere</h2>
+          <nav aria-label="Social media" className="footer-social">
+            <h2 className="footer-title">Follow us</h2>
             <ul>
               {external.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} rel="noopener" target="_blank">
+                  <a href={l.url} rel="noopener me" target="_blank">
                     {l.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}

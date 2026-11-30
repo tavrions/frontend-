@@ -89,7 +89,12 @@ export const siteConfig = {
   /** Optional Google Analytics 4 measurement id, for example G-XXXXXXX. Loaded only after Accept. Empty = off. */
   analyticsId: '',
   /** Social profiles, for example { label: 'LinkedIn', url: 'https://...' }. Shown only when not empty. */
-  socialLinks: [] as ExternalLink[],
+  socialLinks: [
+    { label: 'Facebook', url: 'https://www.facebook.com/Tavrions/' },
+    { label: 'X (Twitter)', url: 'https://x.com/TavrionsSoltion' },
+    { label: 'Pinterest', url: 'https://www.pinterest.com/TavrionsSolutions/' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@Tavrions' },
+  ] as ExternalLink[],
   /** Citation or directory listings. Shown only when not empty. */
   citationLinks: [] as ExternalLink[],
 };

@@ -1766,7 +1766,7 @@ main:focus {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.8fr 1fr 1fr;
+  grid-template-columns: 1.4fr 0.8fr 1fr 1fr 0.8fr;
   gap: 2rem;
   padding-bottom: 2.5rem;
 }
@@ -1823,6 +1823,11 @@ main:focus {
 }
 .footer-legal-links a {
   font-weight: 600;
+}
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }
 @media (max-width: 900px) {
   .footer-grid {
