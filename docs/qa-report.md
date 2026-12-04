@@ -1,6 +1,6 @@
 # QA report
 
-Generated 2026-12-04T06:03:52.420Z by tools/qa.mjs against the built dist folder.
+Generated 2026-12-04T09:44:52.873Z by tools/qa.mjs against the built dist folder.
 
 **56 of 56 checks passed.**
 
@@ -26,7 +26,7 @@ Generated 2026-12-04T06:03:52.420Z by tools/qa.mjs against the built dist folder
 | PASS | No horizontal scroll at 1440, 1024, 768 and 390 on every page |  |
 | PASS | Every illustrative panel has the "Illustrative preview" label |  |
 | PASS | Runtime contrast of all visible text meets WCAG AA |  |
-| PASS | All internal links resolve (7 paths, 30 anchors) |  |
+| PASS | All internal links resolve (7 paths, 20 anchors) |  |
 | PASS | Unknown address returns 404 status with the app shell |  |
 | PASS | Brand fonts rendered (heading, paragraph, numeral) | heading (h1): Bricolage Grotesque 96pt ExtraBold; paragraph: IBM Plex Sans; numeral: IBM Plex Mono SemiBold |
 | PASS | Team scenario cards: 5 cards, no quotation marks, no "said" wording |  |
@@ -49,7 +49,7 @@ Generated 2026-12-04T06:03:52.420Z by tools/qa.mjs against the built dist folder
 | PASS | Hero: Talk to us goes to the Talk to us section, second button to /product | [{"text":"Talk to us","href":"#talk-to-us"},{"text":"Explore Tavrix","href":"/product"}] |
 | PASS | Talk to us section exists, and no Talk to us button opens email |  |
 | PASS | Talk to us from another page lands on the home section |  |
-| PASS | Product page buttons lead only to the dashboard | https://app.tavrions.net/, https://app.tavrions.net/, https://app.tavrions.net/ |
+| PASS | Product page buttons lead only to the dashboard | https://app.tavrions.net/, https://app.tavrions.net/ |
 | PASS | Cookie banner shows for a new visitor |  |
 | PASS | Decline stores the choice and loads no optional scripts |  |
 | PASS | First Tab focuses the skip link |  |

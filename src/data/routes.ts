@@ -35,7 +35,7 @@ export const routes: RouteMeta[] = [
     file: 'product.html',
     title: 'Product | Tavrions',
     description:
-      'How the Tavrions web application is put together: a responsive PHP and Laravel application with a SQL database, reporting and role based access.',
+      'Tavrions unifies metrics, logs, traces, Kubernetes events, cloud billing and DCGM GPU telemetry into a GPU-accelerated platform for anomaly detection, root-cause correlation and evidence-linked optimization.',
     inSitemap: true,
     priority: '0.7',
   },
