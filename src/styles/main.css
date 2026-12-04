@@ -2915,3 +2915,77 @@ main:focus {
     order: -1;
   }
 }
+
+/* ==========================================================================
+   Social and listing links (footer list, icon tiles in the contact sections)
+   ========================================================================== */
+.social-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.social-link:hover {
+  text-decoration: underline;
+}
+.social-link svg,
+.social-tile svg {
+  flex: none;
+}
+.social-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+.social-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+.social-tile:hover {
+  background: var(--lime);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-tile {
+    transition: none;
+  }
+  .social-tile:hover {
+    transform: none;
+  }
+}
+.follow-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.follow-card h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  margin-bottom: 0.35rem;
+}
+.follow-card p {
+  margin: 0;
+}
+.follow-card .social-tiles {
+  margin-top: 0;
+}

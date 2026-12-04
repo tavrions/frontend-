@@ -2,6 +2,7 @@ import { mailHref, siteConfig, telHref } from '../siteConfig';
 import { Sticker } from '../components/Bits';
 import { Icon } from '../components/Icons';
 import { ContactForm } from '../components/ContactForm';
+import { SocialLinks, profileLinks } from '../components/SocialLinks';
 
 export default function Contact() {
   return (
@@ -81,6 +82,20 @@ export default function Contact() {
           ))}
         </div>
       </section>
+
+      {profileLinks().length > 0 && (
+        <section className="section section-cream" aria-labelledby="follow-title">
+          <div className="container">
+            <div className="card follow-card">
+              <div>
+                <h2 id="follow-title">Follow Tavrions</h2>
+                <p>News, product updates and videos from the Tavrions team.</p>
+              </div>
+              <SocialLinks variant="tiles" label="Tavrions on social media" />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

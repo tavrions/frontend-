@@ -2,6 +2,7 @@ import { Link } from '../lib/router';
 import { siteConfig, telHref } from '../siteConfig';
 import { Icon, type IconName } from './Icons';
 import { ContactForm } from './ContactForm';
+import { SocialLinks, profileLinks } from './SocialLinks';
 
 const steps: { title: string; body: string; icon: IconName }[] = [
   {
@@ -82,6 +83,13 @@ export function TalkSection() {
               All contact details <Icon name="arrow" size={18} />
             </Link>
           </li>
+          {profileLinks().length > 0 && (
+            <li className="office-mini talk-social reveal">
+              <p className="office-country">Follow us</p>
+              <p>News, product updates and videos from the Tavrions team.</p>
+              <SocialLinks variant="tiles" label="Tavrions on social media" />
+            </li>
+          )}
         </ul>
           </div>
         </div>

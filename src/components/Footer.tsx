@@ -2,6 +2,7 @@ import { Link } from '../lib/router';
 import { mailHref, siteConfig, telHref } from '../siteConfig';
 import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
+import { SocialLinks, profileLinks } from './SocialLinks';
 import { navLinks } from './Header';
 
 // The footer keeps a link to every page, including the product page (named after the product).
@@ -9,7 +10,7 @@ const footerLinks = [...navLinks.slice(0, 2), { to: '/product', label: siteConfi
 
 export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
   const year = new Date().getFullYear();
-  const external = [...siteConfig.socialLinks, ...siteConfig.citationLinks];
+  const hasProfiles = profileLinks().length > 0;
   return (
     <footer className="site-footer">
       <div className="container footer-top">
@@ -50,20 +51,13 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
             </address>
           </div>
         ))}
-        {external.length > 0 && (
-          <nav aria-label="Social media" className="footer-social">
-            <h2 className="footer-title">Follow us</h2>
-            <ul>
-              {external.map((l) => (
-                <li key={l.url}>
-                  <a href={l.url} rel="noopener me" target="_blank">
-                    {l.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        {hasProfiles && (
+          <div className="footer-social">
+            <h2 className="footer-title">
+              Follow us
+            </h2>
+            <SocialLinks variant="list" label="Follow us" />
+          </div>
         )}
       </div>
       <div className="container footer-bottom">

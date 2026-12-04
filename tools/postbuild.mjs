@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { routes } from '../src/data/routes.ts';
 import { siteConfig } from '../src/siteConfig.ts';
+// Social and listing profiles that have a link (empty ones are placeholders).
+const profileUrls = [...siteConfig.socialLinks, ...siteConfig.citationLinks].map((l) => l.url).filter((u) => u.trim() !== '');
 
 const dist = new URL('../dist/', import.meta.url);
 // Pages are prerendered, so the app script is not needed for the first paint:
@@ -55,9 +57,7 @@ const organization = {
       addressCountry: o.countryCode,
     },
   })),
-  ...([...siteConfig.socialLinks, ...siteConfig.citationLinks].length
-    ? { sameAs: [...siteConfig.socialLinks, ...siteConfig.citationLinks].map((l) => l.url) }
-    : {}),
+  ...(profileUrls.length ? { sameAs: profileUrls } : {}),
 };
 
 const software = {

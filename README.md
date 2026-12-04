@@ -57,7 +57,7 @@ All three are hosted services, so the site stays fully static. Settings are in `
 | Dashboard link (product page buttons) | `src/siteConfig.ts` (`dashboardUrl`, now https://app.tavrions.net) |
 | "Talk to us" section on the home page (hero and plan buttons scroll here) | `src/components/TalkSection.tsx` |
 | Header button "Explore product" and nav links | `src/components/Header.tsx` |
-| Social and citation links (shown in the footer and JSON-LD only when not empty) | `src/siteConfig.ts` (`socialLinks`, `citationLinks`) |
+| Social links and listings (LinkedIn, Facebook, X, Pinterest, YouTube, F6S, Crunchbase), shown with icons in the footer, the Talk to us section, the Contact page and JSON-LD. An entry with an empty `url` is hidden | `src/siteConfig.ts` (`socialLinks`, `citationLinks`) |
 | Form endpoints, reCAPTCHA site key, Chatwoot chat, analytics id | `src/siteConfig.ts` (`forms`, `chatwoot`, `analyticsId`) |
 | Page titles and meta descriptions | `src/data/routes.ts` |
 | Home page text | `src/pages/Home.tsx` |

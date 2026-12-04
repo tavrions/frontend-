@@ -16,9 +16,13 @@ export interface Office {
   phone: string;
 }
 
+export type SocialIconName = 'linkedin' | 'facebook' | 'x' | 'pinterest' | 'youtube' | 'f6s' | 'crunchbase';
+
 export interface ExternalLink {
   label: string;
   url: string;
+  /** Which brand icon to show (src/components/SocialLinks.tsx). */
+  icon: SocialIconName;
 }
 
 export const siteConfig = {
@@ -88,15 +92,19 @@ export const siteConfig = {
   ] as Office[],
   /** Optional Google Analytics 4 measurement id, for example G-XXXXXXX. Loaded only after Accept. Empty = off. */
   analyticsId: '',
-  /** Social profiles, for example { label: 'LinkedIn', url: 'https://...' }. Shown only when not empty. */
+  /** Social profiles. Shown in the footer, the contact sections and JSON-LD. Leave url empty to hide one. */
   socialLinks: [
-    { label: 'Facebook', url: 'https://www.facebook.com/Tavrions/' },
-    { label: 'X (Twitter)', url: 'https://x.com/TavrionsSoltion' },
-    { label: 'Pinterest', url: 'https://www.pinterest.com/TavrionsSolutions/' },
-    { label: 'YouTube', url: 'https://www.youtube.com/@Tavrions' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/tavrionss/', icon: 'linkedin' },
+    { label: 'Facebook', url: 'https://www.facebook.com/Tavrions/', icon: 'facebook' },
+    { label: 'X (Twitter)', url: 'https://x.com/TavrionsSoltion', icon: 'x' },
+    { label: 'Pinterest', url: 'https://www.pinterest.com/TavrionsSolutions/', icon: 'pinterest' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@Tavrions', icon: 'youtube' },
   ] as ExternalLink[],
-  /** Citation or directory listings. Shown only when not empty. */
-  citationLinks: [] as ExternalLink[],
+  /** Company listings, shown next to the social profiles. Paste the profile link into url to show one. */
+  citationLinks: [
+    { label: 'F6S', url: '', icon: 'f6s' },
+    { label: 'Crunchbase', url: '', icon: 'crunchbase' },
+  ] as ExternalLink[],
 };
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
