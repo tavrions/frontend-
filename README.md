@@ -66,7 +66,7 @@ All three are hosted services, so the site stays fully static. Settings are in `
 | FAQ | `src/data/faq.ts` |
 | "Built for teams like yours" role scenario cards | `src/data/teamScenarios.ts` |
 | Sample numbers in the demos (cost lens, incidents, gauges, ticker) | `src/data/demoData.ts` |
-| Product page (mock) text | `src/data/productMock.ts` |
+| Product page (text and layout, Tailwind classes) | `src/pages/Product.tsx`, styles in `src/styles/product.css` |
 | About, Contact, Privacy, Terms | `src/pages/*.tsx` |
 | Colours, fonts, spacing | `src/styles/main.css` (tokens at the top, in `:root`) |
 
@@ -107,14 +107,13 @@ To add one:
 
 Do not add quotes to the role scenario cards in `teamScenarios.ts`; those are role descriptions, not customer statements.
 
-## Swapping the mock product page
+## Product page
 
-`/product` is a mock until the tech team delivers the real page.
+`/product` is the page supplied by the tech team. All its text and layout live in `src/pages/Product.tsx`, written with Tailwind CSS classes. Tailwind is set up in `src/styles/product.css` and scans only that one file, so the other pages are not affected. Tailwind's global reset is left out on purpose; the few resets the page needs are scoped to `.product-page` in the same file.
 
-1. Replace `src/pages/Product.tsx` with the new page. Keep a default export: `export default function Product() { ... }`.
-2. Delete `src/data/productMock.ts` if the new page no longer uses it.
-3. Update the title and description for `/product` in `src/data/routes.ts` if needed.
-4. Run `npm run build` and `npm run qa`. The QA checks still apply (no em or en dashes, no live integration claims, every drawn chart labelled "Illustrative preview").
+- The site header and footer wrap the page, as on every other page.
+- Every demo button on the page links to the dashboard (`siteConfig.dashboardUrl`). The QA script checks this.
+- To replace the page again: replace `src/pages/Product.tsx` (keep `export default function Product()`), update the title and description for `/product` in `src/data/routes.ts`, then run `npm run build` and `npm run qa`.
 
 ## Adding a page
 

@@ -24,6 +24,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.2.6",
     "@fontsource/ibm-plex-sans": "^5.2.6",
+    "@tailwindcss/vite": "^4.1.11",
     "@types/node": "^22.15.30",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
@@ -32,6 +33,7 @@
     "playwright": "^1.53.0",
     "sharp": "^0.34.2",
     "subset-font": "^2.4.0",
+    "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }

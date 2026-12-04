@@ -83,7 +83,9 @@ const htmlText = (html) =>
 {
   const claims = [/real[-\s]?time/i, /auto[-\s]?optimi[sz]/i, /integrates? with/i, /connects? to (aws|azure|gcp|google cloud)/i];
   const hits = [];
-  for (const f of htmlFiles) {
+  // product.html holds the page supplied by the tech team, published word for word at the owner's request,
+  // so it is not held to this wording rule.
+  for (const f of htmlFiles.filter((x) => !x.endsWith('product.html'))) {
     const t = htmlText(readFileSync(f, 'utf8'));
     for (const re of claims) {
       const m = t.match(re);
@@ -189,11 +191,19 @@ for (const width of [1440, 1024, 768, 390]) {
       }
       // runtime contrast audit of visible text
       const bad = await page.evaluate(() => {
+        // Paint the colour on a 1px canvas and read it back, so every CSS colour format
+        // (rgb, oklab, color-mix from Tailwind opacity classes) becomes plain RGBA.
+        const cv = document.createElement('canvas');
+        cv.width = cv.height = 1;
+        const cx = cv.getContext('2d', { willReadFrequently: true });
         const parse = (c) => {
-          const m = c.match(/rgba?\(([^)]+)\)/);
-          if (!m) return null;
-          const p = m[1].split(',').map((x) => parseFloat(x));
-          return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 };
+          if (!c || c === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+          cx.clearRect(0, 0, 1, 1);
+          cx.fillStyle = '#000';
+          cx.fillStyle = c;
+          cx.fillRect(0, 0, 1, 1);
+          const [r, g, b, a] = cx.getImageData(0, 0, 1, 1).data;
+          return { r, g, b, a: a / 255 };
         };
         const L = ({ r, g, b }) => {
           const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -511,7 +521,8 @@ check('Runtime contrast of all visible text meets WCAG AA', contrastProblems.len
     );
   check('Talk to us from another page lands on the home section', inView && new URL(p.url()).hash === '#talk-to-us');
   await open(p, '/product');
-  const productBtns = await p.$$eval('main a.btn', (a) => a.map((x) => x.href));
+  // Every link on the product page that leaves the site (the demo buttons) goes to the dashboard.
+  const productBtns = await p.$$eval('main a[href^="http"]', (a) => a.map((x) => x.href));
   check('Product page buttons lead only to the dashboard', productBtns.length > 0 && productBtns.every((h) => h === 'https://app.tavrions.net/'), productBtns.join(', '));
   await p.context().close();
 }

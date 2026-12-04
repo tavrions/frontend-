@@ -1,4 +1,5 @@
 import './styles/main.css';
+import './styles/product.css';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App, preloadRoute, resolveRoute } from './App';
 import { normalizePath } from './lib/router';

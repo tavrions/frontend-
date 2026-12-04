@@ -1,0 +1,98 @@
+/* Styles for the product page (src/pages/Product.tsx), which is written with
+   Tailwind utility classes. Only that file is scanned, so Tailwind adds nothing
+   for the other pages. Tailwind's page reset (preflight) is left out on purpose
+   because it would restyle the rest of the site; the few resets the product
+   page needs are scoped to .product-page below. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css' source(none);
+@source '../pages/Product.tsx';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Same value as --font-mono in main.css, so the shared name changes nothing. */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+/* Scoped reset: same weight as the base element styles in main.css, so it wins
+   over them (it comes later) while every Tailwind class still wins over it. */
+:where(.product-page) :is(h1, h2, h3, p) {
+  margin: 0;
+}
+:where(.product-page) a {
+  text-decoration: none;
+}
+:where(.product-page) button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.product-page) table {
+  border-collapse: collapse;
+}
+
+/* Section links land below the site header and the sticky section bar. */
+.product-page [id] {
+  scroll-margin-top: calc(var(--header-h) + 76px);
+}
+
+/* Surface styles from the product page design. */
+.tavrions-stripes-cream {
+  background-color: #faf2e1;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(205, 169, 122, 0.25) 0px,
+    rgba(205, 169, 122, 0.25) 1px,
+    transparent 1px,
+    transparent 32px
+  );
+}
+.tavrions-stripes-peach {
+  background-color: #f79f62;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1px,
+    transparent 32px
+  );
+}
+.tavrions-grid {
+  background-color: #faf2e1;
+  background-image:
+    linear-gradient(to right, rgba(205, 169, 122, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(205, 169, 122, 0.3) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.tavrions-box {
+  border: 2px solid #23120b;
+  box-shadow: 4px 4px 0px #23120b;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+}
+.tavrions-box:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #23120b;
+}
+.tavrions-btn {
+  border: 2px solid #23120b;
+  box-shadow: 3px 3px 0px #23120b;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.tavrions-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #23120b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tavrions-box,
+  .tavrions-btn {
+    transition: none;
+  }
+  .tavrions-box:hover,
+  .tavrions-btn:hover {
+    transform: none;
+  }
+}
