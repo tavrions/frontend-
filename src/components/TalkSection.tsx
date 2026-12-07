@@ -64,7 +64,7 @@ export function TalkSection() {
           {siteConfig.offices.map((o) => (
             <li key={o.id} className="office-mini reveal">
               <p className="office-country">
-                <Icon name="pin" size={18} /> {o.country}
+                <Icon name="pin" size={18} /> {o.country} · {o.contactRole}
               </p>
               <p className="office-legal">{o.legalName}</p>
               <p>{o.addressLines.join(', ')}</p>
@@ -78,7 +78,7 @@ export function TalkSection() {
               <Icon name="mail" size={18} /> Email
             </p>
             <p className="office-legal mono talk-address">{siteConfig.contactEmail}</p>
-            <p>Write to us any time. We reply from the Colombo or New York office, depending on your time zone.</p>
+            <p>Write to us any time. We reply from the New York or Colombo office, depending on your time zone.</p>
             <Link to="/contact" className="text-link">
               All contact details <Icon name="arrow" size={18} />
             </Link>

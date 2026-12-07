@@ -38,7 +38,9 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
         </nav>
         {siteConfig.offices.map((o) => (
           <div key={o.id} className="footer-office">
-            <h2 className="footer-title">{o.country}</h2>
+            <h2 className="footer-title">
+              {o.country} · {o.contactRole}
+            </h2>
             <p className="footer-legal">{o.legalName}</p>
             <address>
               {o.addressLines.map((line) => (
@@ -62,7 +64,7 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
       </div>
       <div className="container footer-bottom">
         <p suppressHydrationWarning>
-          &copy; {year} Tavrions Solutions (Pvt) Ltd and Tavrions Solutions LLC. All rights reserved.
+          &copy; {year} Tavrions Solutions LLC and Tavrions Solutions (Pvt) Ltd. All rights reserved.
         </p>
         <ul className="footer-legal-links">
           <li>

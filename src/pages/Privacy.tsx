@@ -242,8 +242,8 @@ export default function Privacy() {
 
       <h3>Transfer of Your Personal Data</h3>
       <p>
-        Your information, including Personal Data, is processed at the Company's operating offices in Sri Lanka and the
-        United States and in any other places where the parties involved in the processing are located. This means that
+        Your information, including Personal Data, is processed at the Company's operating offices in the United States and
+        Sri Lanka and in any other places where the parties involved in the processing are located. This means that
         this information may be transferred to, and maintained on, computers located outside of Your state, province,
         country or other governmental jurisdiction where the data protection laws may differ from those of Your
         jurisdiction.

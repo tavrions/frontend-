@@ -14,6 +14,8 @@ export interface Office {
   countryCode: string;
   addressLines: string[];
   phone: string;
+  /** Primary = main company contact details (USA). Secondary = Sri Lanka. Based on company locations only. */
+  contactRole: 'Primary' | 'Secondary';
 }
 
 export type SocialIconName = 'linkedin' | 'facebook' | 'x' | 'pinterest' | 'youtube' | 'f6s' | 'crunchbase';
@@ -64,19 +66,8 @@ export const siteConfig = {
   /** ISO year-month, used in JSON-LD. */
   foundingDate: '2024-09',
   foundingDateLabel: 'September 2024',
+  // Primary contact details: the USA office. Secondary: the Sri Lanka office.
   offices: [
-    {
-      id: 'lk',
-      country: 'Sri Lanka',
-      legalName: 'Tavrions Solutions (Pvt) Ltd',
-      streetAddress: '18 Park Street',
-      locality: 'Colombo 02',
-      region: '',
-      postalCode: '',
-      countryCode: 'LK',
-      addressLines: ['18 Park Street', 'Colombo 02', 'Sri Lanka'],
-      phone: '+94 11 234 7658',
-    },
     {
       id: 'us',
       country: 'USA',
@@ -88,6 +79,20 @@ export const siteConfig = {
       countryCode: 'US',
       addressLines: ['405 Lexington Avenue, Suite 1900', 'New York, NY 10174', 'USA'],
       phone: '+1 212 555 7294',
+      contactRole: 'Primary',
+    },
+    {
+      id: 'lk',
+      country: 'Sri Lanka',
+      legalName: 'Tavrions Solutions (Pvt) Ltd',
+      streetAddress: '18 Park Street',
+      locality: 'Colombo 02',
+      region: '',
+      postalCode: '',
+      countryCode: 'LK',
+      addressLines: ['18 Park Street', 'Colombo 02', 'Sri Lanka'],
+      phone: '+94 11 234 7658',
+      contactRole: 'Secondary',
     },
   ] as Office[],
   /** Optional Google Analytics 4 measurement id, for example G-XXXXXXX. Loaded only after Accept. Empty = off. */

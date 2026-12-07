@@ -15,6 +15,16 @@ const template = readFileSync(new URL('index.html', dist), 'utf8').replace('<scr
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+const postal = (o) => ({
+  '@type': 'PostalAddress',
+  streetAddress: o.streetAddress,
+  addressLocality: o.locality,
+  ...(o.region ? { addressRegion: o.region } : {}),
+  ...(o.postalCode ? { postalCode: o.postalCode } : {}),
+  addressCountry: o.countryCode,
+});
+const primaryOffice = siteConfig.offices.find((o) => o.contactRole === 'Primary') ?? siteConfig.offices[0];
+
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -27,35 +37,22 @@ const organization = {
   email: siteConfig.contactEmail,
   foundingDate: siteConfig.foundingDate,
   founder: { '@type': 'Person', name: siteConfig.founder },
-  address: siteConfig.offices.map((o) => ({
-    '@type': 'PostalAddress',
-    name: o.legalName,
-    streetAddress: o.streetAddress,
-    addressLocality: o.locality,
-    ...(o.region ? { addressRegion: o.region } : {}),
-    ...(o.postalCode ? { postalCode: o.postalCode } : {}),
-    addressCountry: o.countryCode,
-  })),
+  // Primary contact details are the USA office; the Sri Lanka office is secondary.
+  telephone: primaryOffice.phone,
+  address: postal(primaryOffice),
   contactPoint: siteConfig.offices.map((o) => ({
     '@type': 'ContactPoint',
     telephone: o.phone,
     email: siteConfig.contactEmail,
-    contactType: 'sales',
+    contactType: 'customer service',
     areaServed: o.countryCode,
-    name: o.legalName,
+    name: `${o.legalName} (${o.contactRole.toLowerCase()} contact)`,
   })),
   subOrganization: siteConfig.offices.map((o) => ({
     '@type': 'Organization',
     name: o.legalName,
     telephone: o.phone,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: o.streetAddress,
-      addressLocality: o.locality,
-      ...(o.region ? { addressRegion: o.region } : {}),
-      ...(o.postalCode ? { postalCode: o.postalCode } : {}),
-      addressCountry: o.countryCode,
-    },
+    address: postal(o),
   })),
   ...(profileUrls.length ? { sameAs: profileUrls } : {}),
 };

@@ -104,7 +104,7 @@ const htmlText = (html) =>
     const org = lds.find((d) => d['@type'] === 'Organization');
     const app = lds.find((d) => d['@type'] === 'SoftwareApplication');
     if (!org || !app) missing.push(`${r.file}: JSON-LD`);
-    if (org && (!org.legalName.includes('Tavrions Solutions (Pvt) Ltd') || !org.legalName.includes('Tavrions Solutions LLC') || org.foundingDate !== '2024-09' || org.address.length !== 2))
+    if (org && (!org.legalName.includes('Tavrions Solutions (Pvt) Ltd') || !org.legalName.includes('Tavrions Solutions LLC') || org.foundingDate !== '2024-09' || org.address?.addressCountry !== 'US' || org.telephone !== '+1 212 555 7294' || org.subOrganization?.length !== 2 || org.contactPoint?.[0]?.areaServed !== 'US'))
       missing.push(`${r.file}: Organization fields`);
     if (app && (app.aggregateRating || app.offers)) missing.push(`${r.file}: SoftwareApplication has rating or price`);
     if (!html.includes(`<title>${r.title.replace(/&/g, '&amp;')}</title>`)) missing.push(`${r.file}: title`);

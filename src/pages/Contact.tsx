@@ -38,7 +38,7 @@ export default function Contact() {
                 0{i + 1}
               </span>
               <p className="office-country">
-                <Icon name="pin" size={18} /> {o.country} office
+                <Icon name="pin" size={18} /> {o.contactRole} contact · {o.country} office
               </p>
               <h2 id={`office-${o.id}`}>{o.legalName}</h2>
               <dl className="office-dl">
