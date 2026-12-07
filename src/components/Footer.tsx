@@ -39,7 +39,7 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
         {siteConfig.offices.map((o) => (
           <div key={o.id} className="footer-office">
             <h2 className="footer-title">
-              {o.country} · {o.contactRole}
+              {o.country}
             </h2>
             <p className="footer-legal">{o.legalName}</p>
             <address>

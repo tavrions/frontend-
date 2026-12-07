@@ -33,7 +33,7 @@ export function CtaBand({ action = 'talk' }: { action?: 'talk' | 'dashboard' }) 
           {siteConfig.offices.map((o) => (
             <li key={o.id} className="office-mini reveal">
               <p className="office-country">
-                <Icon name="pin" size={18} /> {o.country} · {o.contactRole}
+                <Icon name="pin" size={18} /> {o.country}
               </p>
               <p className="office-legal">{o.legalName}</p>
               <p>{o.addressLines.join(', ')}</p>

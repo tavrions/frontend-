@@ -46,7 +46,7 @@ const organization = {
     email: siteConfig.contactEmail,
     contactType: 'customer service',
     areaServed: o.countryCode,
-    name: `${o.legalName} (${o.contactRole.toLowerCase()} contact)`,
+    name: o.legalName,
   })),
   subOrganization: siteConfig.offices.map((o) => ({
     '@type': 'Organization',
