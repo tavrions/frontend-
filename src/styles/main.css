@@ -2989,3 +2989,33 @@ main:focus {
 .follow-card .social-tiles {
   margin-top: 0;
 }
+
+/* Tap targets: at least 24px tall (WCAG 2.5.8) */
+.site-footer nav a,
+.footer-legal-links a,
+.footer-bottom .linklike,
+.footer-mail,
+.demo-reset,
+main a.mono[href^='tel:'],
+main a.mono[href^='mailto:'] {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+}
+.nl-consent input {
+  width: 24px;
+  height: 24px;
+}
+
+/* Feature rows never wider than a small phone */
+.feature-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.feature-row > * {
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .feature-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

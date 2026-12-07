@@ -365,7 +365,7 @@ const StatusBadge: React.FC<{ status: RecommendationStatus }> = ({ status }) => 
     'Over-Provisioned': 'bg-[#F8A36B] text-[#23120B] border-[#23120B]',
   };
 
-  return <span className={`px-3 py-1 text-sm font-mono font-bold rounded border ${styles[status]}`}>{status}</span>;
+  return <span className={`px-3 py-1 text-sm font-mono font-bold rounded border whitespace-nowrap ${styles[status]}`}>{status}</span>;
 };
 
 export default function Product() {
@@ -457,12 +457,12 @@ export default function Product() {
                       type="button"
                       aria-pressed={activeWorkloadId === workload.id}
                       onClick={() => setActiveWorkloadId(workload.id)}
-                      className={`w-full px-4 py-2.5 text-left rounded border border-[#23120B] flex items-center justify-between gap-3 ${
+                      className={`w-full px-4 py-2.5 text-left rounded border border-[#23120B] flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 ${
                         activeWorkloadId === workload.id ? 'bg-[#F8E2BC]' : 'bg-white hover:bg-[#FAF2E1]'
                       }`}
                     >
-                      <div>
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2">
                           <span className="font-mono text-sm font-bold text-[#6C574B]">{workload.id}</span>
                           <span className="font-bold text-base text-[#23120B]">{workload.workload}</span>
                         </div>
@@ -479,7 +479,7 @@ export default function Product() {
                 </div>
 
                 <div className="mt-3 p-4 bg-[#FAF2E1] rounded border border-[#23120B]" aria-live="polite">
-                  <div className="flex items-center justify-between text-sm font-extrabold mb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm font-extrabold mb-1.5">
                     <span>Rationale - {activeWorkload.id}</span>
                     <span className="font-mono text-[#4D7A00]">Cost {activeWorkload.monthlyCost}</span>
                   </div>
