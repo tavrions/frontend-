@@ -102,8 +102,8 @@ export const siteConfig = {
   ] as ExternalLink[],
   /** Company listings, shown next to the social profiles. Paste the profile link into url to show one. */
   citationLinks: [
-    { label: 'F6S', url: '', icon: 'f6s' },
-    { label: 'Crunchbase', url: '', icon: 'crunchbase' },
+    { label: 'F6S', url: 'https://www.f6s.com/tavrions', icon: 'f6s' },
+    { label: 'Crunchbase', url: 'https://www.crunchbase.com/organization/tavrions', icon: 'crunchbase' },
   ] as ExternalLink[],
 };
 
