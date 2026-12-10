@@ -54,6 +54,7 @@ All three are hosted services, so the site stays fully static. Settings are in `
 | What | File |
 | --- | --- |
 | Company facts, email, offices, phones, founder, founding date | `src/siteConfig.ts` |
+| Team members on the About page (name, role, optional LinkedIn; an empty name is hidden) | `src/siteConfig.ts` (`team`) |
 | Dashboard link (product page buttons) | `src/siteConfig.ts` (`dashboardUrl`, now https://app.tavrions.net) |
 | "Talk to us" section on the home page (hero and plan buttons scroll here) | `src/components/TalkSection.tsx` |
 | Header button "Explore product" and nav links | `src/components/Header.tsx` |

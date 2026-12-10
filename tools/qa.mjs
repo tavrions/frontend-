@@ -140,13 +140,17 @@ async function newPage(width, { consent = 'declined', reducedMotion = 'no-prefer
   page.on('console', (m) => {
     // The deliberate unknown-address test returns a real 404 status, which Chrome logs. That one is expected.
     if (m.type() === 'error' && /status of 404/.test(m.text()) && /this-page-does-not-exist|no-such-page/.test(page.url())) return;
+    // Google's own pages inside the map and reCAPTCHA frames log a "[Report Only]" policy notice. Nothing is blocked.
+    if (m.type() === 'error' && /^\[Report Only\].*https:\/\/www\.google\.com/.test(m.text())) return;
     if (m.type() === 'error') consoleErrors.push(`${page.url()} [${width}] ${m.text()}`);
   });
   page.on('pageerror', (e) => consoleErrors.push(`${page.url()} [${width}] ${e.message}`));
   return page;
 }
 async function open(page, path) {
-  await page.goto(BASE + path, { waitUntil: 'networkidle' });
+  // The Google Maps frames on /contact keep the network busy, so wait for load and then a quiet network for up to 8s.
+  await page.goto(BASE + path, { waitUntil: 'load' });
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-in')));
   // Full-page screenshots never scroll, so load lazy images up front.
@@ -259,7 +263,7 @@ check('Runtime contrast of all visible text meets WCAG AA', contrastProblems.len
   for (const { from, href } of hashLinks) {
     const [p, h] = href.split('#');
     const target = p || from;
-    await page.goto(BASE + target, { waitUntil: 'networkidle' });
+    await page.goto(BASE + target, { waitUntil: 'load' });
     if (!(await page.$(`#${h}`))) broken.push(`${from}: ${href}`);
   }
   const unknown = await fetch(BASE + '/no-such-page');

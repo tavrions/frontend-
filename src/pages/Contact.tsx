@@ -14,7 +14,8 @@ export default function Contact() {
           </Sticker>
           <h1 id="contact-title">Talk to Tavrions</h1>
           <p className="hero-lead">
-            Send us a message with the form below, email us or call either office. Tell us about your environments and your team, and we will get back to you.
+            Send us a message with the form below, email us or call either office. Tell us about your environments and
+            your team, and we will get back to you.
           </p>
           <p className="contact-mail">
             <a className="btn btn-primary btn-lg" href={mailHref('Talk to Tavrions')}>
@@ -80,6 +81,39 @@ export default function Contact() {
               </dl>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="section section-cream grid-paper" aria-labelledby="map-title">
+        <div className="container">
+          <h2 id="map-title">Find our offices</h2>
+          <p className="section-intro">Our two business locations on Google Maps.</p>
+          <div className="map-grid">
+            {siteConfig.offices.map((o) => {
+              const query = encodeURIComponent(o.addressLines.join(', '));
+              return (
+                <figure key={o.id} className="card map-card">
+                  <iframe
+                    className="map-frame"
+                    title={`Map of the ${o.country} office: ${o.addressLines.join(', ')}`}
+                    src={`https://www.google.com/maps?q=${query}&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  <figcaption className="map-caption">
+                    <span>
+                      <strong>{o.country}</strong>
+                      <span className="map-address">{o.addressLines.join(', ')}</span>
+                    </span>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${query}`} target="_blank" rel="noopener">
+                      Open in Google Maps
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
         </div>
       </section>
 

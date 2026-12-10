@@ -139,6 +139,8 @@ if (siteConfig.forms.recaptchaSiteKey) {
   frameHosts.push('https://www.google.com', 'https://recaptcha.google.com');
   imgHosts.push('https://www.gstatic.com');
 }
+// Google Maps embeds on the contact page.
+frameHosts.push('https://www.google.com', 'https://maps.google.com');
 // Chatwoot live chat (after Accept).
 if (siteConfig.chatwoot.websiteToken) {
   const cw = origin(siteConfig.chatwoot.baseUrl);

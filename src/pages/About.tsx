@@ -1,4 +1,5 @@
-import { siteConfig, telHref } from '../siteConfig';
+import { siteConfig, type TeamMember } from '../siteConfig';
+import { SocialIcon } from '../components/SocialLinks';
 import { Sticker } from '../components/Bits';
 import { Icon } from '../components/Icons';
 import { ArtIcon } from '../components/ArtIcon';
@@ -13,14 +14,65 @@ const serves = [
   'Managed service providers',
 ];
 
-const users = ['Cloud Engineers', 'DevOps Engineers', 'Infrastructure Managers', 'FinOps Analysts', 'System Administrators'];
+const users = [
+  'Cloud Engineers',
+  'DevOps Engineers',
+  'Infrastructure Managers',
+  'FinOps Analysts',
+  'System Administrators',
+];
 
 const principles: { title: string; body: string; icon: ArtIconSlug }[] = [
-  { title: 'One home for each record', body: 'Resources, services, utilisation, monitoring entries, incidents, alerts and costs each have a clear place, and link to each other.', icon: 'one-home-for-each-record' },
-  { title: 'Named owners', body: 'Resources and services carry an owner and a team, so questions reach the right person.', icon: 'named-owners' },
-  { title: 'A visible history', body: 'Changes are logged with who and when, which keeps the record set accountable.', icon: 'a-visible-history' },
-  { title: 'Access by role', body: 'Administrator, Cloud Engineer, DevOps Engineer and FinOps Analyst roles keep editing rights clear.', icon: 'access-by-role' },
+  {
+    title: 'One home for each record',
+    body: 'Resources, services, utilisation, monitoring entries, incidents, alerts and costs each have a clear place, and link to each other.',
+    icon: 'one-home-for-each-record',
+  },
+  {
+    title: 'Named owners',
+    body: 'Resources and services carry an owner and a team, so questions reach the right person.',
+    icon: 'named-owners',
+  },
+  {
+    title: 'A visible history',
+    body: 'Changes are logged with who and when, which keeps the record set accountable.',
+    icon: 'a-visible-history',
+  },
+  {
+    title: 'Access by role',
+    body: 'Administrator, Cloud Engineer, DevOps Engineer and FinOps Analyst roles keep editing rights clear.',
+    icon: 'access-by-role',
+  },
 ];
+
+const vision = {
+  title: 'Every cloud estate understood and accountable',
+  body: 'We want every team that builds and runs on the cloud to see its whole infrastructure clearly: what it has, who owns it, how it is performing and what it costs, so that every decision about the cloud is made with confidence.',
+};
+
+const mission = {
+  title: 'One organised record for the people who run the cloud',
+  body: 'We build Tavrions to give cloud, DevOps and FinOps teams one dependable place to keep resource records, service health, incidents, alerts and costs, linked to each other and to the people responsible, so they spend less time searching and more time improving their infrastructure.',
+};
+
+const team: TeamMember[] = [
+  { name: siteConfig.founder, role: siteConfig.founderRole },
+  ...siteConfig.team.filter((m) => m.name.trim() !== ''),
+];
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+// City only ("Colombo 02" becomes "Colombo").
+const companyList = siteConfig.offices
+  .map((o) => `${o.legalName} in ${o.locality.replace(/\s+\d+$/, '')}`)
+  .join(' and ');
 
 export default function About() {
   return (
@@ -32,8 +84,8 @@ export default function About() {
           </Sticker>
           <h1 id="about-title">A clear control room for your cloud records</h1>
           <p className="hero-lead">
-            Tavrions is a cloud infrastructure monitoring and optimisation platform. It exists so the people who run
-            and pay for cloud infrastructure can work from one organised, trustworthy set of records instead of a dozen
+            Tavrions is a cloud infrastructure monitoring and optimisation platform. It exists so the people who run and
+            pay for cloud infrastructure can work from one organised, trustworthy set of records instead of a dozen
             disconnected ones.
           </p>
         </div>
@@ -64,6 +116,16 @@ export default function About() {
               <div>
                 <dt>Founder</dt>
                 <dd>{siteConfig.founder}</dd>
+              </div>
+              <div>
+                <dt>Companies</dt>
+                <dd>
+                  {siteConfig.offices.map((o) => (
+                    <span key={o.id} className="fact-line">
+                      {o.legalName} ({o.country})
+                    </span>
+                  ))}
+                </dd>
               </div>
               <div>
                 <dt>Website</dt>
@@ -112,40 +174,56 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-ink" aria-labelledby="entities-title">
+      <section className="section section-cream grid-paper" aria-labelledby="purpose-title">
         <div className="container">
-          <h2 id="entities-title" className="reveal">
-            Two companies, one team
+          <h2 id="purpose-title" className="reveal">
+            Our vision and mission
+          </h2>
+          <div className="purpose-grid">
+            <article className="card purpose-card reveal" aria-labelledby="vision-title">
+              <p className="purpose-label mono">Vision</p>
+              <h3 id="vision-title">{vision.title}</h3>
+              <p>{vision.body}</p>
+            </article>
+            <article className="card purpose-card purpose-card-lime reveal" aria-labelledby="mission-title">
+              <p className="purpose-label mono">Mission</p>
+              <h3 id="mission-title">{mission.title}</h3>
+              <p>{mission.body}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="team-title">
+        <div className="container">
+          <h2 id="team-title" className="reveal">
+            The team behind Tavrions
           </h2>
           <p className="section-intro reveal">
-            Tavrions was founded in {siteConfig.foundingDateLabel} by {siteConfig.founder}. It operates through two legal
-            entities.
+            Tavrions was founded in {siteConfig.foundingDateLabel} by {siteConfig.founder}. It operates through{' '}
+            {companyList}.
           </p>
-          <ul className="entity-grid">
-            {siteConfig.offices.map((o) => (
-              <li key={o.id} className="entity-card reveal">
-                <p className="office-country">
-                  <Icon name="pin" size={18} /> {o.country}
-                </p>
-                <h3>{o.legalName}</h3>
-                <address>
-                  {o.addressLines.map((l) => (
-                    <span key={l}>
-                      {l}
-                      <br />
-                    </span>
-                  ))}
-                  <a href={telHref(o.phone)} className="mono">
-                    {o.phone}
+          <ul className="team-grid">
+            {team.map((m, i) => (
+              <li key={m.name} className={`team-card reveal${i === 0 ? ' team-card-founder' : ''}`}>
+                <span className="team-avatar" aria-hidden="true">
+                  {initials(m.name)}
+                </span>
+                <h3>{m.name}</h3>
+                <p className="team-role mono">{m.role}</p>
+                {m.linkedin && (
+                  <a className="team-link" href={m.linkedin} target="_blank" rel="noopener">
+                    <SocialIcon name="linkedin" size={18} /> LinkedIn
+                    <span className="sr-only"> profile of {m.name} (opens in a new tab)</span>
                   </a>
-                </address>
+                )}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand showOffices={false} />
     </>
   );
 }

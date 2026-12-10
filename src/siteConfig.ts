@@ -18,6 +18,13 @@ export interface Office {
   contactRole: 'Primary' | 'Secondary';
 }
 
+export interface TeamMember {
+  name: string;
+  role: string;
+  /** Optional LinkedIn profile URL. */
+  linkedin?: string;
+}
+
 export type SocialIconName = 'linkedin' | 'facebook' | 'x' | 'pinterest' | 'youtube' | 'f6s' | 'crunchbase';
 
 export interface ExternalLink {
@@ -63,6 +70,17 @@ export const siteConfig = {
   },
   tagline: 'A clear control room for your cloud records.',
   founder: 'Dilan Jayawardena',
+  founderRole: 'Founder',
+  /**
+   * Team members shown on the About page next to the founder.
+   * A member with an empty name is hidden. Fill in the real names and roles.
+   */
+  team: [
+    { name: '', role: '' },
+    { name: '', role: '' },
+    { name: '', role: '' },
+    { name: '', role: '' },
+  ] as TeamMember[],
   /** ISO year-month, used in JSON-LD. */
   foundingDate: '2024-09',
   foundingDateLabel: 'September 2024',

@@ -5,8 +5,8 @@ import { NewsletterForm } from './NewsletterForm';
 import { SocialLinks, profileLinks } from './SocialLinks';
 import { navLinks } from './Header';
 
-// The footer keeps a link to every page, including the product page (named after the product).
-const footerLinks = [...navLinks.slice(0, 2), { to: '/product', label: siteConfig.productName }, ...navLinks.slice(2)];
+// Footer page links: the same as the main menu (the product page is reached from the header button).
+const footerLinks = navLinks;
 
 export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
   const year = new Date().getFullYear();
